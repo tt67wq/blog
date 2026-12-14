@@ -1,68 +1,59 @@
-/* T-1 — 视觉对齐 blog.moeyua.com（accent / 版式 / 系统字体栈）。
-   PaperMod 只加载 css/extended/*.css（layouts/_partials/head.html），本文件即全部自定义层。
-   字体一律系统栈，不引入任何外部字体 CDN。 */
+/* B-16 — 终端黑客风（对齐 style-demos/B-终端黑客.html）。
+   PaperMod 只加载 css/extended/*.css，本文件即全部自定义层。
+   明暗两个模式都渲染成同一套终端暗色；theme-toggle 保留但无视觉差异。
+   字体一律系统等宽栈，不引入任何外部字体 CDN。 */
 
-:root {
-  --accent: #2E405B;
-  --accent-soft: rgba(46, 64, 91, .08);
-
-  --theme: #fff;            /* 浅色底色 */
-  --entry: #fff;            /* 无卡片：条目与页面同底 */
-  --primary: #232222;       /* 标题/主文字 */
-  --secondary: #6b6b6b;     /* 元信息/次要文字 */
-  --tertiary: #d9d9d9;
-  --content: #3d3d3d;       /* 正文 */
-  --code-bg: #f5f5f5;       /* 行内代码底 */
-  --code-block-bg: #1c1d21; /* 代码块底 */
-  --border: #eee;           /* 分隔线 */
-  --radius: .375rem;        /* moeyua 圆角 4–6px，禁止 10px 大圆角 */
-}
-
+:root,
 :root[data-theme="dark"] {
-  --accent: #8ea3c2;        /* 同一 slate 在暗底的提亮变体，保证可读 */
-  --accent-soft: rgba(142, 163, 194, .12);
+  --accent: #7ee787;                 /* 强调绿 */
+  --accent-soft: rgba(126, 231, 135, .18);
+  --link: #79c0ff;                   /* 链接蓝 */
 
-  --theme: #232222;         /* 暗色底色 */
-  --entry: #232222;
-  --primary: #e6e4e1;
-  --secondary: #9a9590;
-  --tertiary: #3f3d3d;
-  --content: #d2cfcb;
-  --code-bg: #2e2d2d;
-  --code-block-bg: #1e1d1d;
-  --border: #353333;
+  --theme: #0d120c;                  /* 底色 */
+  --entry: #0d120c;                  /* 无卡片：条目与页面同底 */
+  --primary: #e6f2e0;                /* 标题/主文字 */
+  --secondary: #8aa382;              /* 元信息/次要文字 */
+  --tertiary: #2a3328;
+  --content: #c8d6c0;                /* 正文 */
+  --code-bg: #1a2416;                /* 行内代码底 */
+  --code-block-bg: #131a11;          /* 代码块底 */
+  --border: #2a3328;                 /* 分隔线 */
+  --radius: 6px;
+  --main-width: 760px;               /* 正文容器放宽到 demo 的 760px */
+  color-scheme: dark;
 }
 
-/* 正文字体：系统栈（moeyua 同款），中文回退到 PingFang SC */
+/* 全站等宽字体栈，中文回退 PingFang SC */
 body {
-  font-family: "Source Sans Pro", Roboto, Helvetica, "Helvetica Neue",
-    "Source Han Sans SC", "PingFang SC", sans-serif;
+  font-family: ui-monospace, "SF Mono", Menlo, "PingFang SC", monospace;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--content);
 }
 
-/* 代码字体：系统等宽栈 */
 code, pre, kbd, samp {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace !important;
 }
 
-/* 首页列表页底色与正文页一致（PaperMod 默认 .list 用 --code-bg） */
-.list, [data-theme="dark"] .list {
-  background: var(--theme);
-}
+/* 列表页底色与正文页一致（PaperMod 默认 .list 用 --code-bg） */
+.list, [data-theme="dark"] .list { background: var(--theme); }
 
-/* ---- 头部：居中大标题 + 居中 nav ---- */
+/* ---- 头部：左 logo 右 nav 单行，细边框盒感 ---- */
 .header-nav {
-  flex-direction: column;
-  align-items: center;
-  gap: .5rem;
+  border: 1px solid var(--border);
+  line-height: 2.2;
+  padding: .4rem 1.2rem;
+  margin-top: var(--gap);
 }
-.logo { font-size: 1.75rem; font-weight: 700; }
-.logo a { letter-spacing: .02em; }
-.menu { justify-content: center; flex-wrap: wrap; }
-.menu a { color: var(--secondary); }
+.logo a { font-size: 1.05rem; font-weight: 700; color: var(--accent); }
+.logo a::before { content: "~$ "; opacity: .5; }
+.menu a { color: var(--secondary); font-size: .88rem; }
+.menu a::before { content: "["; }
+.menu a::after { content: "]"; }
 .menu a:hover, .menu .active { color: var(--accent); }
 
-/* ---- 文章列表：去卡片化，平铺 + 下分隔线 ---- */
+/* ---- 首页列表：去卡片化，平铺 + 下分隔线 ---- */
 .post-entry, .first-entry, .tag-entry {
   background: transparent;
   border: none;
@@ -70,43 +61,57 @@ code, pre, kbd, samp {
   border-radius: 0;
   box-shadow: none;
   margin-bottom: 0;
-  padding: 1.25rem 0;
+  padding: 1rem 0;
   transition: none;
 }
 .post-entry:hover, .post-entry:focus-within {
   transform: none;
   border-color: var(--border);
 }
-.entry-header h2 { font-weight: 700; color: var(--primary); }
+.entry-header h2 { font-size: 1rem; font-weight: 700; color: var(--primary); }
+.entry-header h2::before { content: "> "; color: var(--accent); }
 .post-entry:hover .entry-header h2 { color: var(--accent); }
-.entry-content { color: var(--secondary); }
-.entry-footer, .post-meta { color: var(--secondary); }
+.entry-content { color: var(--secondary); font-size: .85rem; }
+.entry-footer, .post-meta { color: #5f7a58; font-size: .78rem; }
 
-/* ---- 正文测度：65ch ---- */
-.post-content { max-width: 65ch; }
+/* ---- 文章标题 / 页头 ---- */
+.post-title, .page-header h1 { font-size: 1.35rem; color: var(--accent); line-height: 1.6; }
+.post-title::before, .page-header h1::before { content: "# "; }
 
-/* 链接用 accent */
-.post-content a {
+/* ---- 正文 ---- */
+.post-content { max-width: 760px; font-size: 15px; line-height: 1.85; }
+.post-content p { margin: 1.1em 0; }
+.post-content h2 {
+  margin-top: 2.4em;
+  font-size: 1.05rem;
   color: var(--accent);
-  text-decoration: none;
-  border-bottom: 1px solid var(--accent-soft);
 }
-.post-content a:hover { border-bottom-color: var(--accent); }
-.post-content a code { color: var(--accent); }
+.post-content h2::before { content: "## "; }
+.post-content li { margin: .4em 0; }
+.post-content strong { color: #e6f2e0; }
 
-/* ---- 代码 ---- */
-code { background: var(--code-bg); border-radius: .25rem; padding: .15em .35em; }
-pre { border-radius: .375rem; border: 1px solid var(--border); }
-pre code { background: transparent; padding: 0; }
+/* 链接用蓝色 */
+.post-content a {
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(121, 192, 255, .25);
+}
+.post-content a:hover { border-bottom-color: var(--link); }
+.post-content a code { color: var(--link); }
+
+/* ---- 代码：pre 统一暗底，chroma 语法色不强改 ---- */
+code { background: var(--code-bg); color: #a8d5a0; border-radius: .25rem; padding: .1em .3em; }
+pre { background: var(--code-block-bg); border: 1px solid var(--border); border-radius: 8px; }
+pre code { background: transparent; color: inherit; padding: 0; }
 
 /* ---- 引用：左边线，无底色 ---- */
 .post-content blockquote {
   background: transparent;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid #3f5a3a;
   border-radius: 0;
-  color: var(--content);
-  margin: 1.25rem 0;
-  padding: .25rem 0 .25rem 1rem;
+  color: var(--secondary);
+  margin: 1.2em 0;
+  padding: .2em 0 .2em 1em;
 }
 
 /* ---- 表格 ---- */
@@ -114,11 +119,9 @@ pre code { background: transparent; padding: 0; }
 .post-content table th, .post-content table td { border: 1px solid var(--border); }
 .post-content table th { background: var(--code-bg); }
 
-/* ---- 分页 ---- */
+/* ---- 分页 / 标签云 / 归档 ---- */
 .pagination a { border-radius: .25rem; }
 .pagination a:hover { background: var(--accent-soft); color: var(--accent); }
-
-/* ---- 标签云（terms 页） ---- */
 .terms-tags a {
   background: transparent;
   border: none;
@@ -126,35 +129,27 @@ pre code { background: transparent; padding: 0; }
   color: var(--secondary);
 }
 .terms-tags a:hover { background: var(--accent-soft); color: var(--accent); }
-
-/* ---- 归档年份 ---- */
 .archive-year-header { color: var(--accent); }
 
 /* ---- 分隔线 / footer ---- */
 hr { border-color: var(--border); }
-.footer { color: var(--secondary); border-top: 1px solid var(--border); }
+.footer { color: #5f7a58; font-size: .78rem; border-top: 1px solid var(--border); }
+.footer::before { content: "exit 0 · "; }
 .footer a:hover { color: var(--accent); }
 
-/* ---- 金句高亮：荧光笔底色（mark）----
-   主题 md-content.css 只给了 mark 的圆角与内边距，未给底色；此处补齐并控制断行。 */
+/* ---- 金句高亮（mark）：绿底 + 断行克隆 ---- */
 mark {
-  background: rgba(255, 214, 0, .32);
-  color: inherit;
+  background: rgba(126, 231, 135, .18);
+  color: #a8f0b0;
   padding: .06em .18em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-[data-theme="dark"] mark { background: rgba(214, 178, 46, .26); }
 
-/* ---- 阅读体验：中文行高/段距/节锚点 ---- */
-.post-content { line-height: 1.9; font-size: 1.05rem; }
-.post-content p { margin: 1.1em 0; }
-.post-content h2 { margin-top: 2.4em; padding-bottom: .3em; border-bottom: 1px solid var(--border); }
-.post-content li { margin: .4em 0; }
-.post-content strong { color: var(--primary); }
-.post-content .src-note { display: block; margin-top: .35em; font-size: .82rem; color: var(--secondary); }
+/* ---- 来源小字 ---- */
+.post-content .src-note { display: block; margin-top: .35em; font-size: .82rem; color: #5f7a58; }
 
-/* ---- B-12：impl-note 折叠块（正文技术细节下沉） ---- */
+/* ---- impl-note 折叠块（正文技术细节下沉） ---- */
 .post-content details.impl-note { margin: 1em 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .5rem .9rem; }
 .post-content details.impl-note summary { cursor: pointer; color: var(--secondary); font-size: .9rem; }
 .post-content details.impl-note[open] summary { margin-bottom: .5em; }
