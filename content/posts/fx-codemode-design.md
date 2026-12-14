@@ -7,9 +7,6 @@ tags: ["AI", "agent", "fx", "QuickJS", "工具编排"]
 description: "以 fx fork 的 codemode 为例，讲清 code execution 式工具编排：嵌套权限、预算与失败语义、store 的前向兼容决策，附真机实测的回合与体积对照。"
 ShowToc: true
 comments: false
-cover:
-  image: "/images/fx-codemode/cover.png"
-  alt: "终端里的 JS 沙箱编排工具流"
 ---
 
 近 30 天，我的 coding agent 在 101 个会话里发起了 2610 次工具调用，其中 **2062 条**结果来自同一个工具：codemode。它做的事情一句话能说清：模型不再一次调一个工具，而是写一段 JavaScript，在 QuickJS 沙箱里把一串工具调用编排完，N 个模型回合压成 1 个，只有最终输出进上下文。
