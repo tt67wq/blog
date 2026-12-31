@@ -153,3 +153,16 @@ mark {
 .post-content details.impl-note { margin: 1em 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .5rem .9rem; }
 .post-content details.impl-note summary { cursor: pointer; color: var(--secondary); font-size: .9rem; }
 .post-content details.impl-note[open] summary { margin-bottom: .5em; }
+
+/* ---- callout 高亮块（重要内容整块框出） ---- */
+.post-content .callout {
+  margin: 1.6em 0;
+  padding: .85rem 1.1rem;
+  border: 1px solid rgba(126, 231, 135, .35);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: rgba(126, 231, 135, .07);
+}
+.post-content .callout > p { margin: .5em 0; }
+.post-content .callout > p:first-child { margin-top: 0; }
+.post-content .callout > p:last-child { margin-bottom: 0; }
